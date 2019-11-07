@@ -1,5 +1,3 @@
-# Walkthrough of the LocalAccount Sign In and Sign Up policy
-
 The following article will make use of the learnings from previous articles in order to understand how a Local Account sign in and sign up is achieved.
 
 The Local Accounts starter pack can be found [here](https://github.com/Azure-Samples/active-directory-b2c-custom-policy-starterpack/tree/master/LocalAccounts). The files of interest are TrustFrameworkBase.xml and TrustFrameworkExtensions.xml.
