@@ -1,4 +1,5 @@
-### Identity Experience Framework Concepts  
+## Identity Experience Framework Wiki
+### Concepts
 1.  [Intro to Custom Policies](https://github.com/azure-ad-b2c/ief-wiki/wiki)  
 1.  [Identity and claims exchange](https://github.com/azure-ad-b2c/ief-wiki/wiki/2.-Identity-and-claims-exchange)  
 1.  [Technical profiles](https://github.com/azure-ad-b2c/ief-wiki/wiki/3.-Technical-profiles)  
