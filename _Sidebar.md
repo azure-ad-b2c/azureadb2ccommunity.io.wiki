@@ -9,6 +9,6 @@
 1.  [Guidance and best practices](https://github.com/azure-ad-b2c/ief-wiki/wiki/8.-Guidance-and-best-practices)  
 1.  [Customize your policy](https://github.com/azure-ad-b2c/ief-wiki/wiki/9.-Customize-your-policy)  
 
-### Walk throughs  
+### Walkthroughs  
 1. [Local Account Policy](https://github.com/azure-ad-b2c/ief-wiki/wiki/LocalAccount-Sign-In-and-Sign-Up-policy)  
 1. [Local and Social Account Policy](https://github.com/azure-ad-b2c/ief-wiki/wiki/LocalAndSocialAccount-Sign-In-and-Sign-Up-policy)
