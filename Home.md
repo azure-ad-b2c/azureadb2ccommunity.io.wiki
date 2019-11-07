@@ -1,4 +1,4 @@
-1. Introduction to Azure AD B2C custom policies
+# Introduction to Azure AD B2C custom policies
 
 In this training we will be taking a closer look at what Azure AD B2C custom policies are. Many times when "custom policies" are mentioned, we are referring to the underlying policy within Identity Experience Framework (IEF). The following will describe what an Azure AD B2C policy is comprised of and how a user experience is generated.
 
