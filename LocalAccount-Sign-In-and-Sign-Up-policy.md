@@ -1,4 +1,4 @@
-# Walk through the LocalAccount Sign In and Sign Up policy
+# Walkthrough of the LocalAccount Sign In and Sign Up policy
 
 The following article will make use of the learnings from previous articles in order to understand how a Local Account sign in and sign up is achieved.
 
