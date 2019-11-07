@@ -1,5 +1,3 @@
-
-
 ## HTML Templates
 You can customize the look and feel of any Self-Asserted technical profile. To customize the user interface:
 
