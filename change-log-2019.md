@@ -1,4 +1,3 @@
-# Azure AD B2C Change log
 
 ## November, 2019
 
