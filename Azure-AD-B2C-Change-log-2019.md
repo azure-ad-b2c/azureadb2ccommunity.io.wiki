@@ -5,7 +5,11 @@
 
 - [Azure Active Directory B2C is priced on a Monthly Active User (MAU)](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-how-to-enable-billing)
 
-- [Fix] When using the `AlwaysUseDefaultValue` with a [claim resolver](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview) (in input claims or output claims). If the claim resolve is missing (a custom query string parameter) B2C returns an empty string (without error message) .
+- [Fix] When using `AlwaysUseDefaultValue` (in input claims or output claims) with a [claim resolver](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview) . If the claim resolve is missing, B2C returns an empty string (without error message). For example, if the query string parameter `idp` is missing, the `selected_idp` contains an empty string.
+
+    ```XML
+    <InputClaim ClaimTypeReferenceId="selected_idp" DefaultValue="{OAUTH-KV:idp}" AlwaysUseDefaultValue="true" />
+    ```
 
 
 <InputClaim ClaimTypeReferenceId="selected_idp" DefaultValue="{OAUTH-KV:custom_param}" AlwaysUseDefaultValue="true" />
