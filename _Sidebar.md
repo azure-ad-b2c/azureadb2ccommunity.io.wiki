@@ -13,3 +13,7 @@
 ### Walkthroughs  
 1. [Local Account Policy](https://github.com/azure-ad-b2c/ief-wiki/wiki/LocalAccount-Sign-In-and-Sign-Up-policy)  
 1. [Local and Social Account Policy](https://github.com/azure-ad-b2c/ief-wiki/wiki/LocalAndSocialAccount-Sign-In-and-Sign-Up-policy)
+
+### Change log
+
+- [2019](change-log-2019.md)
