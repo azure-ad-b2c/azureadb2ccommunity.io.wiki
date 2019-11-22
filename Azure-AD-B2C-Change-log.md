@@ -1,9 +1,8 @@
 
 ## November, 2019
-
 - [Use the Azure portal to create and delete consumer users in Azure AD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/manage-users-portal)
 
-- [Azure Active Directory B2C is priced on a Monthly Active User (MAU)](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-how-to-enable-billing)
+- [Azure Active Directory B2C Monthly Active Users (MAU) pricing model](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-how-to-enable-billing)
 
 - [Fix] When using `AlwaysUseDefaultValue` (in input claims or output claims) with a [claim resolver](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview) . If the claim resolve is missing, B2C returns an empty string (without error message). For example, if the query string parameter `idp` is missing, the `selected_idp` contains an empty string.
 
@@ -15,8 +14,15 @@
 <InputClaim ClaimTypeReferenceId="selected_idp" DefaultValue="{OAUTH-KV:custom_param}" AlwaysUseDefaultValue="true" />
 
 ## October, 2019 
-
 - [Manage password protection settings](https://docs.microsoft.com/en-us/azure/active-directory-b2c/active-directory-b2c-reference-threat-management#manage-password-protection-settings)
+
+- [Use MS Graph API to perform CRUD operations against User Flows](https://docs.microsoft.com/en-us/graph/api/resources/identityuserflow?view=graph-rest-beta)
+
+- [Use MS Graph API to perform CRUD operations against Custom Policies](https://docs.microsoft.com/en-us/graph/api/resources/trustframeworkpolicy?view=graph-rest-beta)
+
+- [Use MS Graph API to perform CRUD operations against IEF Key Containers](https://docs.microsoft.com/en-us/graph/api/resources/trustframeworkkeyset?view=graph-rest-beta)
+
+    - [MS Graph API samples](https://github.com/Azure-Samples/ActiveDirectory-B2C-MSGraph-PolicyAndKeysets) for User Flow, Custom Policies, and Key CRUD operations.
 
 ## August, 2019
 - Pass through an identity provider's access token in Azure AD B2C wiht [user flow](https://docs.microsoft.com/en-us/azure/active-directory-b2c/idp-pass-through-user-flow) and [custom policy](https://docs.microsoft.com/en-us/azure/active-directory-b2c/idp-pass-through-custom)
