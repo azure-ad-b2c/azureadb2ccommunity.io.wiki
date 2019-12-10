@@ -27,7 +27,7 @@
     - [New] [MS Graph API samples](https://github.com/Azure-Samples/ActiveDirectory-B2C-MSGraph-PolicyAndKeysets) for User Flow, Custom Policies, and Key CRUD operations.
 
 ## August, 2019
-- [New] Pass through an identity provider's access token in Azure AD B2C wiht [user flow](https://docs.microsoft.com/en-us/azure/active-directory-b2c/idp-pass-through-user-flow) and [custom policy](https://docs.microsoft.com/en-us/azure/active-directory-b2c/idp-pass-through-custom)
+- [New] Pass through an identity provider's access token in Azure AD B2C with [user flow](https://docs.microsoft.com/en-us/azure/active-directory-b2c/idp-pass-through-user-flow) and [custom policy](https://docs.microsoft.com/en-us/azure/active-directory-b2c/idp-pass-through-custom)
 
 ## May, 2019
 - [New] [Azure AD admin roles for B2C are in public preview](https://docs.microsoft.com/en-us/azure/active-directory/users-groups-roles/directory-assign-admin-roles#b2c-user-flow-administrator)
