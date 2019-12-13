@@ -1,3 +1,13 @@
+    
+## December, 2019 
+
+- [New] [Display Controls](https://docs.microsoft.com/en-us/azure/active-directory-b2c/display-controls) is a new user interface element that has special functionality and interacts with the Azure Active Directory B2C (Azure AD B2C) back-end service. It allows the user to perform actions on the page that invoke a validation technical profile at the back end.  Use a [Verification Display Control](https://docs.microsoft.com/en-us/azure/active-directory-b2c/display-control-verification) to verify a claim, for example an email address or phone number, with a verification code sent to the user. 
+- [New] Self-Asserted technical profile, now supports [Display Claims](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile#display-claims) with reference to claim types and display controls.
+- [New] Azure AD B2C now provides support for managing the generation and verification of a one-time password. Use the [OTP technical profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/otp-technical-profile) to generate a code, and then verify that code later.
+- [New] REST API technical profile, support of [JSON payload input claim](https://docs.microsoft.com/en-us/azure/active-directory-b2c/restful-technical-profile#send-a-json-payload)  
+- [New] REST API technical profile, support of sending bearer token that is stored in a policy key. Use `AuthenticationType` metadata to `Bearer`
+- [New] [GenerateJson](https://docs.microsoft.com/en-us/azure/active-directory-b2c/json-transformations) claims trnsfomation generates a complex JSON using input claim and input parameters.
+- [New] Use [custom email](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-email) in Azure AD B2C to send customized email to users that sign up to use your applications.
 
 ## November, 2019
 - [New] [Use the Azure portal to create and delete consumer users in Azure AD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/manage-users-portal)
