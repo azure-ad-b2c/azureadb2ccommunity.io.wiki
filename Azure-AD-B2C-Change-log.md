@@ -1,6 +1,7 @@
     
 ## December, 2019 
 
+- [New] SAML app registration, [learn how to configure Azure AD B2C to act as a SAML identity provider to your web applications.](https://docs.microsoft.com/en-us/azure/active-directory-b2c/connect-with-saml-service-providers)
 - [New] [Display Controls](https://docs.microsoft.com/en-us/azure/active-directory-b2c/display-controls) is a new user interface element that has special functionality and interacts with the Azure Active Directory B2C (Azure AD B2C) back-end service. It allows the user to perform actions on the page that invoke a validation technical profile at the back end.  Use a [Verification Display Control](https://docs.microsoft.com/en-us/azure/active-directory-b2c/display-control-verification) to verify a claim, for example an email address or phone number, with a verification code sent to the user. 
 - [New] Self-Asserted technical profile, now supports [Display Claims](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile#display-claims) with reference to claim types and display controls.
 - [New] Azure AD B2C now provides support for managing the generation and verification of a one-time password. Use the [OTP technical profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/one-time-password-technical-profile) to generate a code, and then verify that code later.
