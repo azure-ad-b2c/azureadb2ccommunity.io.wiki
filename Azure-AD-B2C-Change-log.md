@@ -1,6 +1,9 @@
     
 ## December, 2019 
 
+- [New] [Azure MFA technical profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/multi-factor-auth-technical-profile) provides support for verifying a phone number by using Azure Multi-Factor Authentication (MFA).
+- [New] [phone number claims transformations](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-number-claims-transformations)
+- [New] [Phone sign-up and sign-in](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-authentication) in Azure AD B2C enables your users to sign up and sign in to your applications by using a one-time password (OTP)
 - [New] SAML app registration, [learn how to configure Azure AD B2C to act as a SAML identity provider to your web applications.](https://docs.microsoft.com/en-us/azure/active-directory-b2c/connect-with-saml-service-providers)
 - [New] [Display Controls](https://docs.microsoft.com/en-us/azure/active-directory-b2c/display-controls) is a new user interface element that has special functionality and interacts with the Azure Active Directory B2C (Azure AD B2C) back-end service. It allows the user to perform actions on the page that invoke a validation technical profile at the back end.  Use a [Verification Display Control](https://docs.microsoft.com/en-us/azure/active-directory-b2c/display-control-verification) to verify a claim, for example an email address or phone number, with a verification code sent to the user. 
 - [New] Self-Asserted technical profile, now supports [Display Claims](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile#display-claims) with reference to claim types and display controls.
