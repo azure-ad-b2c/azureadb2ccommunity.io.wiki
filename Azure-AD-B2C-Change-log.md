@@ -1,6 +1,7 @@
     
 ## December, 2019 
 
+- [Update] Azure Active Directory B2C is [deprecating login.microsoftonline.com](https://azure.microsoft.com/en-us/updates/b2c-deprecate-msol/)
 - [New] [Azure MFA technical profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/multi-factor-auth-technical-profile) provides support for verifying a phone number by using Azure Multi-Factor Authentication (MFA).
 - [New] [phone number claims transformations](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-number-claims-transformations)
 - [New] [Phone sign-up and sign-in](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-authentication) in Azure AD B2C enables your users to sign up and sign in to your applications by using a one-time password (OTP)
