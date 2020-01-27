@@ -1,4 +1,7 @@
-    
+## Junary, 2020
+
+- [Update] The Microsoft Azure AD B2C service is compatible with SameSite browser configurations, including support for SameSite=None with the Secure attribute. For more information, see [Azure AD B2C Cookie Definitions](https://docs.microsoft.com/en-us/azure/active-directory-b2c/cookie-definitions)
+
 ## December, 2019 
 
 - [Update] Azure Active Directory B2C is [deprecating login.microsoftonline.com](https://azure.microsoft.com/en-us/updates/b2c-deprecate-msol/)
