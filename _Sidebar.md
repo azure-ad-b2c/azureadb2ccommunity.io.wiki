@@ -16,4 +16,4 @@
 
 ### Change log
 
-- [2019](https://github.com/azure-ad-b2c/ief-wiki/wiki/azure-ad-b2c-change-log)
+- [2019 - 2020](https://github.com/azure-ad-b2c/ief-wiki/wiki/azure-ad-b2c-change-log)
