@@ -1,5 +1,6 @@
 ## Junary, 2020
 
+- [New] [Company branding (preview)](https://docs.microsoft.com/en-us/azure/active-directory-b2c/customize-ui-overview#company-branding-preview) - You can customize your user flow pages with a banner logo, background image, and background color by using Azure Active Directory Company branding
 - [Update] The Microsoft Azure AD B2C service is compatible with SameSite browser configurations, including support for SameSite=None with the Secure attribute. For more information, see [Azure AD B2C Cookie Definitions](https://docs.microsoft.com/en-us/azure/active-directory-b2c/cookie-definitions)
 
 ## December, 2019 
