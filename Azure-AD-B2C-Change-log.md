@@ -1,4 +1,8 @@
-
+## February, 2020
+- [New] Claims transformations:
+  - Boolean: [CompareBooleanClaimToValue](https://docs.microsoft.com/en-us/azure/active-directory-b2c/boolean-transformations#comparebooleanclaimtovalue).
+  - String: [StringContains](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringcontains), [StringSubstring](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringsubstring), [StringReplace](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringreplace), [StringJoin](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringjoin),[ StringSplit](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringsplit), [SetClaimsIfRegexMatch](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#setclaimsifregexmatch).
+  - StringCollection: [StringCollectionContains](https://docs.microsoft.com/en-us/azure/active-directory-b2c/stringcollection-transformations#stringcollectioncontains)
 
 ## Junary, 2020
 - [New] Logout force to pass a previously issued ID token to the logout endpoint as a hint about the end user's current authenticated session with the client, is now supported with custom policies using `EnforceIdTokenHintOnLogout` attribute of the [SingleSignOn](https://docs.microsoft.com/en-us/azure/active-directory-b2c/relyingparty#singlesignon) element.
