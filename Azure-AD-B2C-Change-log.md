@@ -7,6 +7,7 @@
   - StringCollection: [StringCollectionContains](https://docs.microsoft.com/en-us/azure/active-directory-b2c/stringcollection-transformations#stringcollectioncontains)
 
 ## Junary, 2020
+- [New] [Python web app sample](https://docs.microsoft.com/en-us/azure/active-directory-b2c/code-samples#web-apps-and-apis) - Demonstrate how to Integrate B2C of Microsoft identity platform with a Python web application.
 - [New] Logout force to pass a previously issued ID token to the logout endpoint as a hint about the end user's current authenticated session with the client, is now supported with custom policies using `EnforceIdTokenHintOnLogout` attribute of the [SingleSignOn](https://docs.microsoft.com/en-us/azure/active-directory-b2c/relyingparty#singlesignon) element.
 - [New] [Company branding (preview)](https://docs.microsoft.com/en-us/azure/active-directory-b2c/customize-ui-overview#company-branding-preview) - You can customize your user flow pages with a banner logo, background image, and background color by using Azure Active Directory Company branding
 - [Update] The Microsoft Azure AD B2C service is compatible with SameSite browser configurations, including support for SameSite=None with the Secure attribute. For more information, see [Azure AD B2C Cookie Definitions](https://docs.microsoft.com/en-us/azure/active-directory-b2c/cookie-definitions)
