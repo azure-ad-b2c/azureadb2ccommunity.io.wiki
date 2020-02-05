@@ -5,7 +5,7 @@
   - Date: [ConvertDateTimeToDateClaim](https://docs.microsoft.com/en-us/azure/active-directory-b2c/date-transformations#convertdatetimetodateclaim)
   - General: [CopyClaim](https://docs.microsoft.com/en-us/azure/active-directory-b2c/general-transformations#copyclaim)
   - String: [StringContains](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringcontains), [StringSubstring](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringsubstring), [StringReplace](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringreplace), [StringJoin](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringjoin),[ StringSplit](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#stringsplit), [SetClaimsIfRegexMatch](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#setclaimsifregexmatch).
-  - StringCollection: [StringCollectionContains](https://docs.microsoft.com/en-us/azure/active-directory-b2c/stringcollection-transformations#stringcollectioncontains)
+  - StringCollection: [StringCollectionContains](https://docs.microsoft.com/en-us/azure/active-directory-b2c/stringcollection-transformations#stringcollectioncontains), [https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#getlocalizedstringstransformation)
 
 ## January, 2020
 - [New] [Python web app sample](https://docs.microsoft.com/en-us/azure/active-directory-b2c/code-samples#web-apps-and-apis) - Demonstrate how to Integrate B2C of Microsoft identity platform with a Python web application.
