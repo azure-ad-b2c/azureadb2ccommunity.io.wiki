@@ -1,4 +1,5 @@
 ## February, 2020
+- [New] Use [Azure Monitor](https://docs.microsoft.com/en-us/azure/active-directory-b2c/azure-monitor) to route Azure Azure AD B2C usage activity events to different monitoring solutions. 
 - [New] Claims transformations:
   - Boolean: [CompareBooleanClaimToValue](https://docs.microsoft.com/en-us/azure/active-directory-b2c/boolean-transformations#comparebooleanclaimtovalue).
   - Date: [ConvertDateTimeToDateClaim](https://docs.microsoft.com/en-us/azure/active-directory-b2c/date-transformations#convertdatetimetodateclaim)
