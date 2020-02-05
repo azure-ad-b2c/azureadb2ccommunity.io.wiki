@@ -1,5 +1,5 @@
 ## February, 2020
-- [Document] Learn how to [Localize your custom verfication email](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-email#optional-localize-your-email)
+- [Document] Learn how to [Localize your custom verification email](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-email#optional-localize-your-email)
 - [New] Use [Azure Monitor](https://docs.microsoft.com/en-us/azure/active-directory-b2c/azure-monitor) to route Azure Azure AD B2C usage activity events to different monitoring solutions. 
 - [New] Claims transformations:
   - Boolean: [Compare Boolean claim to value](https://docs.microsoft.com/en-us/azure/active-directory-b2c/boolean-transformations#comparebooleanclaimtovalue).
