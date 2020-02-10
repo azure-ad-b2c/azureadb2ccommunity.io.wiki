@@ -24,7 +24,7 @@ A content definition allows linking a page type referenced in a Self-Asserted te
 The self-asserted technical profile points to a content definition identifier. The content definition contains:
 - The URL of the HTML template
 - Pointer to the localizations
-- Defines the page contract TBD 
+- Defines the [page contract](https://docs.microsoft.com/en-us/azure/active-directory-b2c/page-layout)
 
 Note: You can add the localization to the content definition OR directly to the self-asserted technical profile
 
