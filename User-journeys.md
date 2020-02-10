@@ -39,7 +39,51 @@ The sign-up or sign-in user journey contains the following orchestration steps:
 1. Create a token with the claims of the user collected during the user journey to send back to app within the id token.
 
 ## Preconditions
+Preconditions can be used similar to an if/else statement. They can be used to conditionally execute an orchestration step (technical profile), or validation technical profile.
 
-Need to be explained here.
+The following is an example which applies a precondition to an orchestration step within the user journey.
+This orchestration step will execute a technical profile, therefore the precondition governs whether the technical profile will or will not be run.
 
+```xml
+<OrchestrationStep Order="5" Type="ClaimsExchange">
+    <Preconditions>
+        <Precondition Type="ClaimsExist" ExecuteActionsIf="true">
+            <Value>objectId</Value>
+            <Action>SkipThisOrchestrationStep</Action>
+        </Precondition>
+    </Preconditions>
+    <ClaimsExchanges>
+        <ClaimsExchange Id="AADUserWrite" TechnicalProfileReferenceId="AAD-UserWriteUsingAlternativeSecurityId" />
+    </ClaimsExchanges>
+```
+
+Breaking this down:
+1. This states that this precondition will execute the desired action if the claim exists in the Azure AD B2C claim bag.
+```xml
+<Precondition Type="ClaimsExist" ExecuteActionsIf="true">
+```
+
+2. This states that the claim which is being evaluated to being within the claim bag is called `objectId`.
+```xml
+<Value>objectId</Value>
+```
+
+3. This is the action which will be executed once the condition is met.
+```xml
+<Action>SkipThisOrchestrationStep</Action>
+```
+
+If the condition is not met, then the orchestration step is not skipped, and the technical profile is executed.
+
+A precondition can also base its result on the value of a claim.
+```xml
+    <Precondition Type="ClaimEquals" ExecuteActionsIf="true">
+        <Value>name</Value>
+        <Value>John Smith</Value>
+        <Action>SkipThisOrchestrationStep</Action>
+    </Precondition>
+```
+
+
+For more information on configuring a precondition, see this [reference](https://docs.microsoft.com/en-us/azure/active-directory-b2c/userjourneys#preconditions) for preconditions to control the execution of orchestration steps, and this [reference](https://docs.microsoft.com/en-us/azure/active-directory-b2c/validation-technical-profile#validationtechnicalprofiles) to control the execution of validation technical profiles.
 
