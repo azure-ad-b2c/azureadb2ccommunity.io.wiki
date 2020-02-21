@@ -84,7 +84,7 @@ A precondition can also base its result on the value of a claim.
     </Precondition>
 ```
 
-For preconditions based **Boolean** claims, the `Value` must be `True` or `False`.
+For preconditions based **Boolean** claims, the `Value` must be `True` or `False`, this is case sensitive.
 
 For more information on configuring a precondition, see this [reference](https://docs.microsoft.com/en-us/azure/active-directory-b2c/userjourneys#preconditions) for preconditions to control the execution of orchestration steps, and this [reference](https://docs.microsoft.com/en-us/azure/active-directory-b2c/validation-technical-profile#validationtechnicalprofiles) to control the execution of validation technical profiles.
 
