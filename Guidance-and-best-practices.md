@@ -38,9 +38,17 @@ For example `AAD-UserReadUsingAlternativeSecurityId-NoError` includes `AAD-UserR
 ![Include a technical profile versus overwriting](media/include-tp-2.png) 
 
 
+## Escape XML invalid characters
 
+If you need to include XML invalid characters in the XML policy file, use their escaped equivalents. The following table shows the invalid XML characters and their escaped equivalents.  
 
- 
+| Invalid XML character | Replaced with |
+|-----------------------|---------------|
+| `<`                   | `&lt;`        |
+| `>`                   | `&gt;`        |
+| `"`                   | `&quot;`      |
+| `'`                   | `&apos;`      |
+| `&`                   | `&amp;`       | 
 
 
 
