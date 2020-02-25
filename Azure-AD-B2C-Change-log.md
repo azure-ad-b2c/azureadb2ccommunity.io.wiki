@@ -5,6 +5,8 @@
   - [Manage Azure AD B2C user accounts with Microsoft Graph](https://docs.microsoft.com/en-us/azure/active-directory-b2c/manage-user-accounts-graph-api)
   - [Deploy custom policies with Azure Pipelines](https://docs.microsoft.com/en-us/azure/active-directory-b2c/deploy-custom-policies-devops)
   - [Manage Azure AD B2C custom policies with Azure PowerShell](https://docs.microsoft.com/en-us/azure/active-directory-b2c/manage-custom-policies-powershell)
+  - [Guidelines for using custom page content](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-policy-ui-customization#guidelines-for-using-custom-page-content)
+  - [Claim data types](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claimsschema#datatype) and [UserInputType](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claimsschema#userinputtype)
 - [New] Use [Azure Monitor](https://docs.microsoft.com/en-us/azure/active-directory-b2c/azure-monitor) to route Azure Azure AD B2C usage activity events to different monitoring solutions. 
 - [New] Claims transformations:
   - Boolean: [Compare Boolean claim to value](https://docs.microsoft.com/en-us/azure/active-directory-b2c/boolean-transformations#comparebooleanclaimtovalue).
