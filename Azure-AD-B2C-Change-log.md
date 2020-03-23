@@ -1,5 +1,11 @@
 ## March, 2020
-- [Document] [User profile attributes](https://docs.microsoft.com/en-us/azure/active-directory-b2c/user-profile-attributes)
+- [New] Azure AD B2C UI supports (in GA) Safari for iOS and macOS, version 12 and above
+- Documentation
+  - [Recommendations and best practices for Azure Active Directory B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/best-practices)
+  - [User profile attributes](https://docs.microsoft.com/en-us/azure/active-directory-b2c/user-profile-attributes)
+  - [Phone factor technical profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-factor-technical-profile)
+  - [Application Insights technical profile ](https://docs.microsoft.com/en-us/azure/active-directory-b2c/application-insights-technical-profile)
+
 - [New] [claim resolvers](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview) `{OIDC:scope}`, `{OIDC:RedirectUri}`, `{Context:KMSI}` and [SAML claims resolvers](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview#saml)
 - [New] Azure AD attribute `signInNames` the unique sign in name of the local account user of **any type** in the directory . Use this to get a user with sign in value without specifying the local account type. For more information, see [Sign In and Sign Up with Username or Email sample](https://github.com/azure-ad-b2c/samples/tree/master/policies/username-or-email) 
 ## February, 2020
