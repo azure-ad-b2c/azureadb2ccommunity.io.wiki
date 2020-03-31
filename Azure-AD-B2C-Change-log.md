@@ -1,4 +1,5 @@
 ## March, 2020
+- [New] Phone factor technical profile supports auto dial. For more information check the [metadata](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-factor-technical-profile#metadata). 
 - [Update] [Keep me signed in (KMSI)](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-policy-keep-me-signed-in) page layout version 1.2.0 and above requires `setting.enableRememberMe` metadata.
 - [New] Secure a REST API technical profile with [bearer token](https://docs.microsoft.com/en-us/azure/active-directory-b2c/secure-rest-api#oauth2-bearer-authentication) 
 - [New] Azure AD B2C UI supports (in GA) Safari for iOS and macOS, version 12 and above [doc link](https://docs.microsoft.com/en-us/azure/active-directory-b2c/customize-ui-overview#custom-html-and-css) 
