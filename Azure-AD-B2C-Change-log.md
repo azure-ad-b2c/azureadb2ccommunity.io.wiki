@@ -1,3 +1,11 @@
+## April, 2020
+
+- [Documentation] [GetSingleItemFromJson](https://docs.microsoft.com/en-us/azure/active-directory-b2c/json-transformations#getsingleitemfromjson) claims transformation 
+- [Update] [SetClaimsIfRegexMatch](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#setclaimsifregexmatch) claims transformation now supports grouping extraction, to get a value from a string claim. 
+- [New] [StringCollectionContainsClaim](https://docs.microsoft.com/en-us/azure/active-directory-b2c/stringcollection-transformations#stringcollectioncontainsclaim) claims transformation
+- [New] Claim resolver now supports [claim values](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview#claims)
+- [New]  SAML:RelayState [claim resolver](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview#saml)
+
 ## March, 2020
 - [New] Phone factor technical profile supports auto dial. For more information check the [metadata](https://docs.microsoft.com/en-us/azure/active-directory-b2c/phone-factor-technical-profile#metadata). 
 - [Update] [Keep me signed in (KMSI)](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-policy-keep-me-signed-in) page layout version 1.2.0 and above requires `setting.enableRememberMe` metadata.
