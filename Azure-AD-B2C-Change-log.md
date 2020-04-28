@@ -1,6 +1,9 @@
 ## April, 2020
 
-- [Documentation] [GetSingleItemFromJson](https://docs.microsoft.com/en-us/azure/active-directory-b2c/json-transformations#getsingleitemfromjson) claims transformation 
+- [New] [Single sign-out](https://docs.microsoft.com/en-us/azure/active-directory-b2c/session-overview#single-sign-out) for both OAuth2, OIDC and SAML relying party applications.
+- [Documentation] 
+  - [Session overview](https://docs.microsoft.com/en-us/azure/active-directory-b2c/session-overview)
+  - [GetSingleItemFromJson](https://docs.microsoft.com/en-us/azure/active-directory-b2c/json-transformations#getsingleitemfromjson) claims transformation 
 - [Update] [SetClaimsIfRegexMatch](https://docs.microsoft.com/en-us/azure/active-directory-b2c/string-transformations#setclaimsifregexmatch) claims transformation now supports grouping extraction, to get a value from a string claim. 
 - [New] [StringCollectionContainsClaim](https://docs.microsoft.com/en-us/azure/active-directory-b2c/stringcollection-transformations#stringcollectioncontainsclaim) claims transformation
 - [New] Claim resolver now supports [claim values](https://docs.microsoft.com/en-us/azure/active-directory-b2c/claim-resolver-overview#claims)
