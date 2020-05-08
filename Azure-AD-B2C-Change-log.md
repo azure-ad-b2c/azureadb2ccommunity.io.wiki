@@ -1,4 +1,9 @@
 ## April, 2020
+- [Document] Learn how to:
+   - [Configure session using custom policy, with single sign-out](https://docs.microsoft.com/azure/active-directory-b2c/session-behavior-custom-policy)
+   - [Amazon federation app registration is updated with the Amazon new developer console](https://docs.microsoft.com/azure/active-directory-b2c/identity-provider-amazon-custom)
+
+## April, 2020
 
 - [New] [Single sign-out](https://docs.microsoft.com/en-us/azure/active-directory-b2c/session-overview#single-sign-out) for both OAuth2, OIDC and SAML relying party applications.
 - [Documentation] 
