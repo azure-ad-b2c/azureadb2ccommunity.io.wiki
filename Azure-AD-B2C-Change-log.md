@@ -1,3 +1,7 @@
+## Jun
+
+- [AD SSPR technical profile](https://docs.microsoft.com/azure/active-directory-b2c/aad-sspr-technical-profile) provides support for verifying an email address for self-service password reset (SSPR).
+
 ## May, 2020
 - [SAML Service provider in GA](https://docs.microsoft.com/en-us/azure/active-directory-b2c/connect-with-saml-service-providers)
 - Azure AD B2C to Azure AD B2C federation is supported.
