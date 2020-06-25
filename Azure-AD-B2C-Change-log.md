@@ -1,4 +1,4 @@
-## Jun
+## Jun, 2020
 
 - [AD SSPR technical profile](https://docs.microsoft.com/azure/active-directory-b2c/aad-sspr-technical-profile) provides support for verifying an email address for self-service password reset (SSPR).
 
