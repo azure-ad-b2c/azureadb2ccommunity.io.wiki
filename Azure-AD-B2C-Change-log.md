@@ -1,3 +1,7 @@
+## Aug, 2020
+- [Relying Party Technical Profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/relyingparty#subjectnaminginfo) Added guidance on how to set the NameId format for SAML Assertions issued to a SAML Relying Party.
+- [User Migration](https://docs.microsoft.com/en-us/azure/active-directory-b2c/user-migration#phase-2-set-credentials) Updated the [Seamless Migration](https://github.com/azure-ad-b2c/user-migration/tree/master/seamless-account-migration) sample to use Microsoft Graph API to pre migrate users into the Azure AD B2C directory.
+
 ## Jun, 2020
 
 - [AD SSPR technical profile](https://docs.microsoft.com/azure/active-directory-b2c/aad-sspr-technical-profile) provides support for verifying an email address for self-service password reset (SSPR).
