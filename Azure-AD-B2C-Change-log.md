@@ -1,3 +1,32 @@
+## October
+
+- [Use API connectors to customize and extend sign-up user flows](https://docs.microsoft.com/en-us/azure/active-directory-b2c/api-connectors-overview)
+- [User phone number read and write MS Graph API](https://docs.microsoft.com/en-us/azure/active-directory-b2c/microsoft-graph-operations#user-phone-number-management)
+- [User input validation delay](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile#metadata) setting.inputVerificationDelayTimeInMilliseconds
+- [display control UI new localization](https://docs.microsoft.com/en-us/azure/active-directory-b2c/localization-string-ids#verification-display-control-user-interface-elements) you can localized  each display control separately, and have move options, such as message to display after the email is verified. 
+- [SubJourneys](https://docs.microsoft.com/en-us/azure/active-directory-b2c/subjourneys)
+- [ID token hint](https://docs.microsoft.com/en-us/azure/active-directory-b2c/id-token-hint)
+- [Documentation]
+   - Provide optional claims to your app, [user flow](https://docs.microsoft.com/en-us/azure/active-directory-b2c/configure-tokens#provide-optional-claims-to-your-app) and [custom policy](https://docs.microsoft.com/en-us/azure/active-directory-b2c/configure-tokens-custom-policy#provide-optional-claims-to-your-app)
+   - [Localization XML samples](https://docs.microsoft.com/en-us/azure/active-directory-b2c/localization-string-ids#sign-up-or-sign-in-example)
+   - [Configure Application Insights in Production for error handling](https://docs.microsoft.com/en-us/azure/active-directory-b2c/troubleshoot-with-application-insights#configure-application-insights-in-production)
+   - [Data residency, adding link to the remote profile solution](https://docs.microsoft.com/en-us/azure/active-directory-b2c/data-residency#remote-profile-solution)
+   - [Using application Id in the scope](https://docs.microsoft.com/en-us/azure/active-directory-b2c/access-tokens#openid-connect-scopes)
+   - [Facebook app registration new steps](https://docs.microsoft.com/en-us/azure/active-directory-b2c/identity-provider-facebook)
+   - [Migrating to page layout sample](https://docs.microsoft.com/azure/active-directory-b2c/contentdefinitions#migrating-to-page-layout)
+   - [Add AD FS as a SAML identity provider troubleshooting](https://docs.microsoft.com/azure/active-directory-b2c/identity-provider-adfs2016-custom?tabs=app-reg-ga#troubleshooting-ad-fs-service)
+- SAML Protocol
+   - [SAML IDP initiated support](https://docs.microsoft.com/en-us/azure/active-directory-b2c/connect-with-saml-service-providers#enable-identity-provider-initiated-flow-optional)
+   - [SAML token spec and customization](https://docs.microsoft.com/en-us/azure/active-directory-b2c/connect-with-saml-service-providers#saml-token)
+   - [SAML new metadata TokenNotBeforeSkewInSeconds](https://docs.microsoft.com/en-us/azure/active-directory-b2c/saml-issuer-technical-profile#metadata)
+   - [SAML relying party WantsSignedResponses and XmlSignatureAlgorithm metadata](https://docs.microsoft.com/en-us/azure/active-directory-b2c/relyingparty#metadata)
+
+## September, 2020
+
+- [Identity Protection and Conditional Access for Azure AD B2C](https://docs.microsoft.com/en-us/azure/active-directory-b2c/conditional-access-identity-protection-overview)
+- [Policy key,  key rollover, and how to replace a key](https://docs.microsoft.com/azure/active-directory-b2c/policy-keys-overview)
+- [Page layout version 2.1.0](https://docs.microsoft.com/en-us/azure/active-directory-b2c/page-layout)
+
 ## Aug, 2020
 - [Documentation][Relying Party Technical Profile](https://docs.microsoft.com/en-us/azure/active-directory-b2c/relyingparty#subjectnaminginfo) - Added guidance on how to set the NameId format for SAML Assertions issued to a SAML Relying Party.
 - [Documentation][User Migration](https://docs.microsoft.com/en-us/azure/active-directory-b2c/user-migration#phase-2-set-credentials) - Updated the [Seamless Migration](https://github.com/azure-ad-b2c/user-migration/tree/master/seamless-account-migration) sample to use Microsoft Graph API to pre migrate users into the Azure AD B2C directory.
