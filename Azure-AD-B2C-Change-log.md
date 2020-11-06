@@ -1,4 +1,4 @@
-## October
+## October, 2020
 
 - [Use API connectors to customize and extend sign-up user flows](https://docs.microsoft.com/en-us/azure/active-directory-b2c/api-connectors-overview)
 - [User phone number read and write MS Graph API](https://docs.microsoft.com/en-us/azure/active-directory-b2c/microsoft-graph-operations#user-phone-number-management)
