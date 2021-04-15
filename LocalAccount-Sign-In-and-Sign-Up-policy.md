@@ -36,6 +36,10 @@ Handling Sign In:
 1. Read any additional information from the directory user object.
 1. Call a technical profile to issue a token.  
 
+The final flow can be combined as follows
+
+![Sign up sign in user journey](media/user_journey_susi.png)
+
 ## Building the custom policy
 ### Handling Sign In:
 **Orchestration Step 1**: Provides functionality for a user to sign up or sign in. This is achieved using a Self-Asserted technical profile and connected validation technical profile.
