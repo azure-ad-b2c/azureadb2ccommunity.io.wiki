@@ -1,18 +1,12 @@
-The following article will make use of the learnings from previous articles in order to understand how a Local Account sign in and sign up is achieved.
+The following article will make use of the learnings from previous articles in order to understand how a Local Account sign up and sign in is achieved.
 
 The Local Accounts starter pack can be found [here](https://github.com/Azure-Samples/active-directory-b2c-custom-policy-starterpack/tree/master/LocalAccounts). The files of interest are TrustFrameworkBase.xml and TrustFrameworkExtensions.xml.
 
 You will find the user journey and its orchestration steps in the TrustFrameworkBase.xml file, with the Id "SignUpOrSignIn". Each Orchestration step and its referenced technical profile will be explained in detail in the following series.
 
-For a user to be able to Sign in and Sign Up, the following User Experience must be translated into logical steps with a custom policy.
+For a user to be able to sign up and sign in, the following User Experience must be translated into logical steps with a custom policy.
 
 ### Logical Steps
-Handling Sign In:
-1. Display a page where the user can enter their email and password.
-1. On the sign in page, display a link to sign up.
-1. If the user submits their credentials (signs in), we must validate the credentials.
-1. Issue an id token.
-
 Handling Sign Up:
 1. Display a page that allows users to enter their email, password and name.
 1. Verify their email with a Timed One Time Passcode sent to their email address.
@@ -20,7 +14,21 @@ Handling Sign Up:
 1. Prevent a user to sign up with an existing email address.
 1. Issue an id token.
 
+Handling Sign In:
+1. Display a page where the user can enter their email and password.
+1. On the sign in page, display a link to sign up.
+1. If the user submits their credentials (signs in), we must validate the credentials.
+1. Issue an id token.
+
 ### Translating this into custom policies:  
+Handling Sign Up:
+1. This requires a Self-Asserted technical profile. It must present output claims to obtain the email, password and name claims.
+1. Make use of a special claim which enforces email verification.
+1. Use a Validation technical profile to write the account to the directory. This Validation technical profile will be of type Azure Active Directory.
+1. As part of writing the account configure the technical profile to throw an error if the account exists.
+1. Read any additional information from the directory user object.
+1. Call a technical profile to issue a token.
+
 Handling Sign In:
 1. This requires a Self-Asserted technical profile. It must present output claims to obtain the email and password claims.
 1. Use the combined sign in and sign up content definition which provides this for us.
@@ -28,18 +36,9 @@ Handling Sign In:
 1. Read any additional information from the directory user object.
 1. Call a technical profile to issue a token.  
 
-Handling Sign Up:
-1. This requires a Self-Asserted technical profile. It must present output claims to obtain the email, password and name claims.
-1. Make use of a special claim which enforced email verification.
-1. Use a Validation technical profile to write the account to the directory. This Validation technical profile will be of type Azure Active Directory.
-1. As part of writing the account configure the technical profile to throw an error if the account exists.
-1. Read any additional information from the directory user object.
-1. Call a technical profile to issue a token.
-
-
 ## Building the custom policy
 ### Handling Sign In:
-**Orchestration Step 1**: Provide functionality for a user to Sign in or Sign Up. This is achieved using a Self-Asserted technical profile and connected validation technical profile.
+**Orchestration Step 1**: Provides functionality for a user to sign up or sign in. This is achieved using a Self-Asserted technical profile and connected validation technical profile.
 
 The XML required to generate this step is:
 ```xml
@@ -53,13 +52,13 @@ The XML required to generate this step is:
 </OrchestrationStep>
 ```
 
-The combined sign in and sign up page is treated specially by Azure AD B2C, since it presents a sign up link that can take the user to the sign up step.
+The combined sign up and sign in page is treated uniquely by Azure AD B2C, since it presents a sign up link that can take the user to the sign up step.
 This is achieved with the following two lines:
 ```xml
 <OrchestrationStep Order="1" Type="CombinedSignInAndSignUp" ContentDefinitionReferenceId="api.signuporsignin">
 ```
 
-Since Azure AD B2C understands that this is a Sign In page, you must specify the `ClaimsProviderSelections` element with at least one reference to a `ClaimsProviderSelection`. This `ClaimsProviderSelection` maps to the `ClaimsExchange` which ultimately calls a technical profile called `SelfAsserted-LocalAccountSignin-Email`.
+Since Azure AD B2C understands that this is a sign in page, you must specify the `ClaimsProviderSelections` element with at least one reference to a `ClaimsProviderSelection`. This `ClaimsProviderSelection` maps to the `ClaimsExchange` which ultimately calls a technical profile called `SelfAsserted-LocalAccountSignin-Email`.
 
 The `SelfAsserted-LocalAccountSignin-Email` technical profile defines the actual page functionality:
 
@@ -98,13 +97,13 @@ The `SelfAsserted-LocalAccountSignin-Email` technical profile defines the actual
 |InputClaims|Enables the ability to pre-populate the signInName claim|
 |OutputClaims| We require the user to provide their email and password, hence referenced as output claims. There are some claims here, such as objectId, that are not presented on the page since the validation technical profile satisfies this output claim.|
 |ValidationTechnicalProfiles|The technical profile to launch to validate the date the user provided, in this case to validate their credentials.|
-|UseTechnicalProfileForSessionManagement|TO DO|
+|UseTechnicalProfileForSessionManagement|References a technical profile to add this step into the session such that during SSO, this step is skipped.|
 
 To see all the configuration options for a Self-Asserted technical profile, find more [here](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile).
 
-By calling this technical profile we now satisfy the initial logical step for sign in. When the user submits the page, the Validation technical profile will run - login-NonInteractive.
+By calling this technical profile we now satisfy the initial logical step for sign in. When the user submits the page, any validation technical profiles referenced by the technical profile will run. In this case, that is the validation technical profile `login-NonInteractive`.
 
-This is a technical profile which makes an OpenID request using the [Resource Owner Password Credential](https://tools.ietf.org/html/rfc6749#section-4.3) grant flow to validate the users provided credentials at the Azure AD authorization server. Essentially this is an API based logon which the Azure AD B2C server will complete against the Azure AD authorization server.
+`login-NonInteractive` is a technical profile which makes an OpenId request using the [Resource Owner Password Credential](https://tools.ietf.org/html/rfc6749#section-4.3) grant flow to validate the users provided credentials at the Azure AD authorization server. This is an API based login performed by the Azure AD B2C service against the Azure AD authentication service.
 
 ```xml
 <TechnicalProfile Id="login-NonInteractive">
@@ -156,7 +155,9 @@ This is a technical profile which makes an OpenID request using the [Resource Ow
 
 To see all the configuration options for an OpenID technical profile, find more [here](https://docs.microsoft.com/en-us/azure/active-directory-b2c/openid-connect-technical-profile).
 
-At this point we have now rendered a sign in page to the user, enter their email and password, and validate their credentials.
+We have now rendered a sign in page to the user, allowed the user to enter their email and password, and finally validated their credentials.
+
+**Orchestration Step 2** - Skipped as an objectId was output by Orchestration Step 1. This steps pertains to sign up.
 
 **Orchestration Step 3** - Read any additional data from the user object.
 
@@ -198,14 +199,14 @@ The referenced technical profile is as follows:
 </TechnicalProfile>
 ```
 
-This technical profile does not state a protocol, therefore is automatically of type Azure Active Directory, which provides the ability to read or write to the directory structure.
+This technical profile does not state a protocol, therefore is automatically of type `Azure Active Directory`, which provides the ability to read or write to the directory structure.
 
 
 |Element name  |Description  |
 |---------|---------|
 |TechnicalProfile Id|Identifier for this technical profile. It is used to find the technical profile that this orchestration step calls.|
 |Metadata|This is configured to read the directory. And to throw an error if the user is not found.|
-|InputClaims|This is asking to find a user account with the objectId in the Azure AD B2C claims bag. This objectId will have been received via the login-NonInteractive technical profile and output into the claims bag by the SelfAsserted-LocalAccountSignin-Email technical profile. |
+|InputClaims|This is asking to lookup any matching user account in the directory with the objectId from the Azure AD B2C claims bag. This objectId will have been received via the `login-NonInteractive` technical profile and output into the claims bag by the `SelfAsserted-LocalAccountSignin-Email` technical profile. |
 |OutputClaims|We are asking to read these claims from the directory. The Azure AD B2C claims referenced here have the same name as the attribute name in the directory. |
 |IncludeTechnicalProfile|AAD-Common is included to provide the foundational functionality to read or write to the directory.|
 
@@ -269,9 +270,9 @@ Since orchestration steps run sequentially, we must not run this step if the use
 </Precondition>
 ```
 
-When displaying the Combined Sign in and Sign up page, it was mentioned that the metadata of the `SelfAsserted-LocalAccountSignin-Email` technical profile configures an item called `SignUpTarget`. This enables the Sign Up link on the Combined Sign in and Sign up page to call the claims exchange in orchestration Step 2, which consequently executes the LocalAccountSignUpWithLogonEmail technical profile.
+When displaying the Combined Sign up and Sign in page, it was mentioned that the metadata of the `SelfAsserted-LocalAccountSignin-Email` technical profile configures an item called `SignUpTarget`. This enables the Sign Up link on the Combined Sign in and Sign up page to call the claims exchange in Orchestration Step 2, which consequently executes the `LocalAccountSignUpWithLogonEmail` technical profile.
 
-The technical profile is designed to capture the email, password and name of the user, and then write the account to the directory, as follows:
+The technical profile is designed to capture the email, password and the name of the user. Then write the account to the directory, as follows:
 ```xml
 <TechnicalProfile Id="LocalAccountSignUpWithLogonEmail">
   <DisplayName>Email signup</DisplayName>
@@ -313,37 +314,21 @@ The technical profile is designed to capture the email, password and name of the
 |---------|---------|
 |TechnicalProfile Id|Identifier for this technical profile. It is used to find the technical profile that this orchestration step calls.|
 |Metadata|Various configuration options available for a Self-Asserted page.|
-|InputClaims|Why do we have this here?|
+|InputClaims| If an email is sent within the query parameter during the authentication request, it can be pre-populated here.|
 |OutputClaims|This asks the user to provide a verified email (via email verification), password and names. Other claims are satisfied by the validation technical profile, and therefore not displayed. They are there only such that those claims be available to subsequent steps after this step completes.|
 |ValidationTechnicalProfiles|When the user submits the page, we must validate the users email doesn't already exist, and then write the account to the directory.|
-|UseTechnicalProfileForSessionManagement||
+|UseTechnicalProfileForSessionManagement|References a technical profile to add this step into the session such that during SSO, this step is skipped.|
 
 Azure AD B2C uses a special partner claim type to enforce email verification on a claim, as seen here:
 ```xml
 <OutputClaim ClaimTypeReferenceId="email" PartnerClaimType="Verified.Email" Required="true" />
 ```
 
-Here we are forcing the email claim presented on screen to be verified. Azure AD B2C will therefore render the Verify button on the page against this text field, and only allow the user to continue if this field was verified by a code sent to the users inbox. This technique can be used against any claim name presented to the user as an output claim (ClaimTypeReferenceId).
+Here we are forcing the email claim presented on screen to be verified. Azure AD B2C will therefore render the `Verify` button on the page against this text field, and only allow the user to continue if this field was verified by a code sent to the users inbox. This technique can be used against any claim name presented to the user as an output claim `(ClaimTypeReferenceId)`.
 
 To see all the configuration options for a Self-Asserted technical profile, find more [here](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile).
 
-|Element name  |Description  |
-|---------|---------|
-|TechnicalProfile Id|Identifier for this technical profile. It is used to find the technical profile that is referenced elsewhere.|
-|Metadata|This is configured with a reference to a content definition to provide your custom look and feel to this page.|
-|InputClaims|This will pre-popualte the email field if the email claim was acquired earlier in the journey. |
-|OutputClaims|These are claims that will be presented to the user on the rendered page, potentially prefilled based on the inputClaims status. Those claims which cannot be fulfilled by the user, such as objectId and newUser, are not shown on the screen as they are fulfilled by the validation technical profile being referenced.|
-|ValidationTechnicalProfile|A validation technical profile is used to write the user account when the user submits the page confirming their information.|
-
-To see all the configuration options for a Self-Asserted technical profile, find more [here](https://docs.microsoft.com/en-us/azure/active-directory-b2c/self-asserted-technical-profile).
-
-Azure AD B2C uses a special partner claim type to enforce email verification on a claim, as seen here:
-```xml
-<OutputClaim ClaimTypeReferenceId="email" PartnerClaimType="Verified.Email" Required="true" />
-```
-Here we are forcing the email claim presented on screen to be verified. Azure AD B2C will therefore render the `Verify` button on the page against this text field, and only allow the user to continue if this field was verified by a code sent to the users inbox. This technique can be used against any claim name presented to the user as an output claim (ClaimTypeReferenceId).
-
-When the user submits the page, the Validation technical profile will run, called `AAD-UserWriteUsingLogonEmail`. This is called since either the user account can be written successfully based on the information provided, or it cannot be. In this case, the user account may not be able to be written if the account exists.
+When the user submits the page, the Validation technical profile will run, called `AAD-UserWriteUsingLogonEmail`. This is called to attempt to write the account. It is modelled as a Validation Technical profile as this process could fail if the account already exists. This allows an error to be displayed to the screen in such cases.
 
 The `AAD-UserWriteUsingLogonEmail` is as follows:
 ```xml
@@ -417,6 +402,37 @@ The referenced technical profile is as follows:
 ```
 
 This step does not need configuring any further, but find out more [here](https://docs.microsoft.com/en-us/azure/active-directory-b2c/jwt-issuer-technical-profile).
+
+## Session Management
+Including a Session Management technical profile allows self asserted pages to be skipped during single sign on scenarios. For a orchestration step to be made part of the session, the technical profile must reference a Session Management technical profile. And, the technical profile must output at least one claim that is persisted inside the Session Management technical profile.
+
+Find out more [here](https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-policy-reference-sso).
+
+
+## Relying Party File
+The relying party file contains the entry point to the User Journey described by the orchestration steps.
+
+```xml
+<RelyingParty>
+    <DefaultUserJourney ReferenceId="SignUpOrSignIn" />
+```
+
+The output claims within the `Relying Party` section define what claims to populate into the token that is issued to the application/relying party.
+
+```xml
+      <OutputClaims>
+        <OutputClaim ClaimTypeReferenceId="displayName" />
+        <OutputClaim ClaimTypeReferenceId="givenName" />
+        <OutputClaim ClaimTypeReferenceId="surname" />
+        <OutputClaim ClaimTypeReferenceId="email" />
+        <OutputClaim ClaimTypeReferenceId="objectId" PartnerClaimType="sub"/>
+        <OutputClaim ClaimTypeReferenceId="tenantId" AlwaysUseDefaultValue="true" DefaultValue="{Policy:TenantObjectId}" />
+      </OutputClaims>
+```
+
+The output claims listed here must be output by at least one of the technical profiles called by the user journey, otherwise the file will not upload successfully.
+
+Since some steps can be skipped during a particular flow, these may not always be present in the token.
 
 ## Summary
 By reducing the user experience to a set of logical steps, we have translated these to a set of Orchestration Steps within an Azure AD B2C policy. These orchestration steps then implement the functionality of each logical step by allowing the user to interact with pages and validate various information. Finally we issue an id token back to the application.
