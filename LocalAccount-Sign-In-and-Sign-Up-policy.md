@@ -1,1 +1,1 @@
-This document has been moved to the [Azure AD B2C start pack repo](https://github.com/Azure-Samples/active-directory-b2c-custom-policy-starterpack/tree/master/LocalAccounts).
+This document has been moved to the [Azure AD B2C start pack repo](https://github.com/Azure-Samples/active-directory-b2c-custom-policy-starterpack/tree/master/SocialAndLocalAccounts).
