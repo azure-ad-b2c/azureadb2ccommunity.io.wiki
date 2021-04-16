@@ -1,1 +1,1 @@
-This document has been moved to https://docs.microsoft.com/en-us/azure/active-directory-b2c/custom-policy-overview
+This document has been moved to https://docs.microsoft.com/azure/active-directory-b2c/custom-policy-overview
